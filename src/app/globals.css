@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* ダークモード基調 + ネオン調アクセント (要件定義書 §3) */
+@theme {
+  --color-bg: #05060a;
+  --color-surface: #0d0f17;
+  --color-surface-2: #141826;
+  --color-border: #232838;
+  --color-neon-blue: #38bdf8;
+  --color-neon-yellow: #facc15;
+  --color-neon-red: #f43f5e;
+  --color-neon-purple: #a855f7;
+  --font-sans: "Inter", system-ui, -apple-system, "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", sans-serif;
+}
+
+html,
+body {
+  background-color: var(--color-bg);
+  color: #e6e8f0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 限界レベルの点滅演出 */
+@keyframes danger-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.animate-danger-blink {
+  animation: danger-blink 0.9s ease-in-out infinite;
+}
+
+/* タップ時のハイライト抑制 (iPhone 配慮) */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
